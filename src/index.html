@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Second_Website_TSN</title>
     <link rel="stylesheet" href="output.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
 
 <body>
@@ -162,6 +163,105 @@
     </div>
 
 </section>
+<!-- hallkas ayaa ka bilabaya section4 -->
+
+<section class="max-w-5xl mx-auto my-10 bg-gray-50 rounded-3xl p-8 md:p-12 shadow-sm border border-gray-100">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+
+    <div class="lg:col-span-5 space-y-6">
+      <div>
+        <span class="inline-block bg-emerald-100 text-emerald-800 text-xs font-semibold px-3 py-1 rounded-full mb-3">
+          Loan Calculator
+        </span>
+        <h2 class="text-3xl font-bold text-gray-900 leading-tight">
+          Calculate Your Monthly Payments
+        </h2>
+        <p class="text-gray-500 text-sm mt-2">
+          Estimate your loan payments and find the best plan that fits your budget.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs font-medium text-gray-500 mb-1">Loan Type</label>
+          <select class="loan-type w-full bg-white border border-gray-200 rounded-xl px-3 py-2.5 text-sm text-gray-800 outline-none focus:border-emerald-700">
+            <option value="0.068">Personal Loan</option>
+            <option value="0.055">Home Loan</option>
+            <option value="0.075">Car Loan</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-gray-500 mb-1">Loan Amount</label>
+          <input type="number" value="10000" class="loan-amount w-full bg-white border border-gray-200 rounded-xl px-3 py-2.5 text-sm text-gray-800 outline-none focus:border-emerald-700">
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-gray-500 mb-1">Loan Term</label>
+          <select class="loan-term w-full bg-white border border-gray-200 rounded-xl px-3 py-2.5 text-sm text-gray-800 outline-none focus:border-emerald-700">
+            <option value="1">1 Year</option>
+            <option value="2">2 Years</option>
+            <option value="3" selected>3 Years</option>
+            <option value="5">5 Years</option>
+          </select>
+        </div>
+
+        <div class="flex items-end">
+          <button onclick="calculateLoan()" class="w-full bg-emerald-950 hover:bg-emerald-900 text-white font-medium text-sm py-2.5 rounded-xl transition cursor-pointer">
+            Calculate
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="lg:col-span-4 bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+      <p class="text-xs text-gray-500 mb-1">Estimated Monthly Payment</p>
+      <div class="flex items-baseline gap-1 mb-6">
+        <span class="monthly-payment text-4xl font-bold text-gray-900">$306</span>
+        <span class="text-xs text-gray-400">/month</span>
+      </div>
+
+      <div class="space-y-3 border-t border-gray-100 pt-4 text-sm">
+        <div class="flex justify-between">
+          <span class="text-gray-500">Total Interest</span>
+          <span class="total-interest font-semibold text-gray-800">$1,040</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-gray-500">Total Payment</span>
+          <span class="total-payment font-semibold text-gray-800">$11,040</span>
+        </div>
+      </div>
+
+      <p class="text-[10px] text-gray-400 mt-5">
+        This is an estimate and may vary based on your credit profile.
+      </p>
+    </div>
+
+    <div class="lg:col-span-3 flex justify-center">
+      <img src="image.png" alt="Loan calculator and wallet" class="w-full max-w-360px h-auto rounded-2xl object-cover">
+    </div>
+
+  </div>
+</section>
+
+<script>
+  function calculateLoan() {
+    let rate = document.querySelector('.loan-type').value;
+    let amount = Number(document.querySelector('.loan-amount').value);
+    let years = Number(document.querySelector('.loan-term').value);
+
+    let totalInterest = amount * rate * years;
+    let totalPayment = amount + totalInterest;
+    let monthlyPayment = totalPayment / (years * 12);
+
+    document.querySelector('.monthly-payment').innerText = '$' + Math.round(monthlyPayment).toLocaleString();
+    document.querySelector('.total-interest').innerText = '$' + Math.round(totalInterest).toLocaleString();
+    document.querySelector('.total-payment').innerText = '$' + Math.round(totalPayment).toLocaleString();
+  }
+</script>
+
+<!-- section5 aya ka bilamaya -->
+
 
 </main>
 </body>
